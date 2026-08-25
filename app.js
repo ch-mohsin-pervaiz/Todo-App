@@ -9,14 +9,11 @@ addBtn.addEventListener("click", addTask);
 
 function addTask() {
     const taskText = taskInput.value.trim();
-
     if (taskText === "") {
         errorMessage.textContent = "Please enter a task.";
         return;
     }
-
     errorMessage.textContent = "";
-
     const newTask = {
         id: Date.now(),
         text: taskText,
@@ -58,27 +55,10 @@ function renderTasks() {
         leftSection.appendChild(checkbox);
         leftSection.appendChild(span);
 
-        const deleteBtn = document.createElement("button");
-        deleteBtn.textContent = "Delete";
-        deleteBtn.classList.add("delete-btn");
-
-        deleteBtn.addEventListener("click", function() {
-            deleteTask(task.id);
-        });
-
         li.appendChild(leftSection);
-        li.appendChild(deleteBtn);
 
         taskList.appendChild(li);
     });
-}
-
-function deleteTask(id) {
-    tasks = tasks.filter(function(task) {
-        return task.id !== id;
-    });
-
-    renderTasks();
 }
 
 function toggleTask(id) {
@@ -96,3 +76,4 @@ taskInput.addEventListener("keydown", function(event) {
         addTask();
     }
 });
+
